@@ -1,0 +1,12 @@
+[package]
+name = "taskflow"
+version = "0.19.0"
+edition = "2021"
+
+[features]
+default = ["dioxus-shell"]
+dioxus-shell = ["forge/dioxus-shell"]
+web-server = ["forge/web-server"]
+
+[dependencies]
+forge = { path = "../forge" }
