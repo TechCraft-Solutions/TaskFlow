@@ -37,7 +37,7 @@ concurrency:
 jobs:
   release:
     name: Release
-    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@1f8466b97fba8f24724f26bdb12688b72d7f6f54
+    uses: TechCraft-Solutions/forge-ci/.github/workflows/app-release.yml@5d0315eeaf3c8666ffd55033cf624ad239750bc9
     with:
       app_name: TaskFlow
       app_slug: taskflow
@@ -45,11 +45,16 @@ jobs:
       app_description: Multi-user task and project manager
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
+      forge_ref: >-
+        ${{ (inputs.tag || github.ref_name) == 'v0.19.0' && '17855aa22535895b2e96de183d4127942a62ce5d' ||
+        '1613778f894658b14a0e82181de1904fc18e76a1' }}
+      nosql_ref: ee17e1e169dbb97fcb0af48d2f06d3370c18b02e
       tag: ${{ inputs.tag || '' }}
     secrets:
       FORGE_CHECKOUT_TOKEN: ${{ secrets.FORGE_CHECKOUT_TOKEN }}
       FORGE_PUBLIC_HUB_URI: ${{ secrets.FORGE_PUBLIC_HUB_URI }}
       FORGE_HUB_DATABASE: ${{ secrets.FORGE_HUB_DATABASE }}
+      FORGE_API_URL: ${{ secrets.FORGE_API_URL }}
       ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
