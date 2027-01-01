@@ -47,7 +47,7 @@ jobs:
       content_mode: hub
       forge_ref: >-
         ${{ (inputs.tag || github.ref_name) == 'v0.19.0' && '17855aa22535895b2e96de183d4127942a62ce5d' ||
-        'efb22e300b86cd3df95e7521ff25c6d0e26aa404' }}
+        '507665f10f55186b72f9b690655039250f629c2b' }}
       nosql_ref: ee17e1e169dbb97fcb0af48d2f06d3370c18b02e
       tag: ${{ inputs.tag || '' }}
     secrets:
