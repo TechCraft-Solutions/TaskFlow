@@ -40,7 +40,7 @@ jobs:
         (inputs.tag || github.ref_name) == 'v0.19.0' && '17855aa22535895b2e96de183d4127942a62ce5d' ||
         '507665f10f55186b72f9b690655039250f629c2b' }}
       nosql_ref: >-
-        ${{ contains(fromJSON('["master","v0.19.2"]'), inputs.tag || github.ref_name) && '7135d3061d9b6247b5912e8558f8dbb9ccb908fe' ||
+        ${{ contains(fromJSON('["master","v0.19.2"]'), inputs.tag || github.ref_name) && '202f8cd7bdacb28aba54fdc1d3e2578df246f9c8' ||
         'ee17e1e169dbb97fcb0af48d2f06d3370c18b02e' }}
       tag: ${{ inputs.tag || '' }}
       publish: ${{ github.event_name == 'push' || inputs.tag != '' }}
