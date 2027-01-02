@@ -36,7 +36,7 @@ jobs:
       platforms: ${{ inputs.platforms || 'linux,windows,android' }}
       content_mode: hub
       forge_ref: >-
-        ${{ contains(fromJSON('["master","v0.19.2"]'), inputs.tag || github.ref_name) && 'ff8f61193bce1b0dbafa3fa8c1d9682187572c7c' ||
+        ${{ contains(fromJSON('["master","v0.19.2"]'), inputs.tag || github.ref_name) && 'ad8f56da0c1e2d844d7e9d6f91c7339e45d576e5' ||
         (inputs.tag || github.ref_name) == 'v0.19.0' && '17855aa22535895b2e96de183d4127942a62ce5d' ||
         '507665f10f55186b72f9b690655039250f629c2b' }}
       nosql_ref: >-
